@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}Week {{ analysis.week }}{% endblock %}
+
+{% macro cells(player) %}
+<td><strong>{{ player.name }}</strong><br><small>{{ player.position }}, {{ player.team or "no team" }}</small></td>
+<td>{% if player.opponent %}{{ player.opponent }}{% elif player.bye %}None{% else %}Unknown{% endif %}</td>
+<td>{{ player.injury or "None listed" }}</td>
+<td>{% if player.weather %}{{ player.weather.wind }} mph wind, {{ player.weather.rain }} in rain, {{ player.weather.snow }} in snow{% else %}Indoors or unavailable{% endif %}</td>
+<td>{% if player.projection is none %}Unknown{% else %}{{ "%.1f"|format(player.projection) }}{% endif %}</td>
+<td><strong>{% if player.score is none %}Unknown{% else %}{{ "%.1f"|format(player.score) }}{% endif %}</strong></td>
+<td>{% if player.close %}<mark>Close call</mark> {% endif %}{{ player.why }}<br><small>{{ player.reasons|join(", ") }}</small></td>
+{% endmacro %}
+
+{% block main %}
+<h1>Week {{ analysis.week }}: {{ "%.1f"|format(result.total) }} expected points</h1>
+<p>{{ result.league }}, {{ analysis.username }}, {{ analysis.season }} season. Scoring: {{ result.scoring }}.</p>
+{% if result.no_schedule %}<p class="note">The schedule did not load, so byes and weather were not checked.</p>{% endif %}
+{% if result.past %}<p class="note">This uses today’s roster and leaves out injuries and trending players, because the week is over.</p>{% endif %}
+
+<h2>Start</h2>
+<div class="scroll">
+<table>
+    <tr><th>Slot</th><th>Player</th><th>Opponent</th><th>Injury</th><th>Weather</th><th>Projection</th><th>Score</th><th>Why</th></tr>
+    {% for starter in result.starters %}
+    <tr>
+        <th class="slot">{{ starter.slot|replace("_", " ") }}</th>
+        {% if starter.player %}{{ cells(starter.player) }}{% else %}<td colspan="7">Empty: no one on your roster can fill this slot</td>{% endif %}
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<h2>Sit</h2>
+<div class="scroll">
+<table>
+    <tr><th>Player</th><th>Opponent</th><th>Injury</th><th>Weather</th><th>Projection</th><th>Score</th><th>Why</th></tr>
+    {% for player in result.bench %}<tr>{{ cells(player) }}</tr>{% endfor %}
+</table>
+</div>
+
+<h2>Why this lineup?</h2>
+<p>{{ result.overview }}</p>
+{% if result.explanation %}
+<h2>AI overview</h2>
+<p>{{ result.explanation }}</p>
+{% endif %}
+<p><small>Score = projection × injury × weather + trending bonus. Weather is an average for the afternoon of the game.</small></p>
+{% endblock %}

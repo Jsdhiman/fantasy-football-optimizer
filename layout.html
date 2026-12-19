@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/static/styles.css" rel="stylesheet">
+    <title>Start/Sit: {% block title %}{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="/"><strong>Start/Sit Optimizer</strong></a>
+        <a href="/history">History</a>
+    </nav>
+    <main>{% block main %}{% endblock %}</main>
+    <footer>
+        Fantasy data from <a href="https://sleeper.com">Sleeper</a>.
+        <a href="https://open-meteo.com">Weather data by Open-Meteo.com</a>.
+    </footer>
+</body>
+</html>

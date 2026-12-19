@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+{% block main %}
+<h1>History</h1>
+{% if analyses %}
+<div class="scroll">
+<table>
+    <tr><th>Lineup</th><th>Username</th><th>League</th><th>Created (UTC)</th></tr>
+    {% for analysis in analyses %}
+    <tr>
+        <td><a href="/lineup/{{ analysis.id }}">Week {{ analysis.week }}, {{ analysis.season }}</a></td>
+        <td>{{ analysis.username }}</td>
+        <td>{{ analysis.league_id }}</td>
+        <td>{{ analysis.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% else %}
+<p>No lineups yet. <a href="/">Build one</a>.</p>
+{% endif %}
+{% endblock %}
